@@ -1,9 +1,9 @@
 /* ========== VARIABLES ========== */
 :root {
     /* Change le blanc ici : il s'applique partout sur le site */
-    --color-white: rgb(138, 138, 138);
+    --color-white: white;
     /* Gris du texte courant */
-    --color-muted: rgb(138, 138, 138);
+    --color-muted: white;
 }
 
 /* ========== ECHELLE RESPONSIVE ==========
