@@ -1,7 +1,7 @@
 /* ========== VARIABLES ========== */
 :root {
     /* Change le blanc ici : il s'applique partout sur le site */
-    --color-white: #fff;
+    --color-white: rgb(138, 138, 138);
     /* Gris du texte courant */
     --color-muted: rgb(138, 138, 138);
 }
