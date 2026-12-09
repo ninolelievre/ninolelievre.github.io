@@ -1,3 +1,25 @@
+/* ========== VARIABLES ========== */
+:root {
+    /* Change le blanc ici : il s'applique partout sur le site */
+    --color-white: #fff;
+    /* Gris du texte courant */
+    --color-muted: rgb(138, 138, 138);
+}
+
+/* ========== ECHELLE RESPONSIVE ==========
+   Tout est en rem. En dessous de 1920px : 1rem = 16px (rendu identique à avant).
+   Au-dessus de 1920px : 1rem grandit avec la largeur de l'écran,
+   donc tout s'agrandit proportionnellement (27" = tout est plus grand, pas de noir sur les côtés). */
+html {
+    font-size: 100%;
+}
+
+@media (min-width: 1920px) {
+    html {
+        font-size: 0.8333vw; /* = 16px à 1920px, ~21px à 2560px, 32px à 3840px */
+    }
+}
+
 @font-face {
     font-family: "Nighthawk";
     src: url("/fonts/Nighthawk.woff2") format("woff2");
@@ -15,18 +37,17 @@
 
 body {
     background-color: black;
-    color: rgb(138, 138, 138);
+    color: var(--color-muted);
     font-family: "Lunchtype", sans-serif;
-    max-width: 1920px;
-    margin: 0 auto;
-    padding: 24px;
+    margin: 0;
+    padding: 1.5rem;
 }
 
 
 nav ul {
-    font-size: 20px;
+    font-size: 1.25rem;
     display: flex;
-    gap: 30px;
+    gap: 1.875rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -35,12 +56,12 @@ nav ul {
 nav a {
     display: flex;
     align-items: center;
-    width: 50px;
-    height: 44px;
+    width: 3.125rem;
+    height: 2.75rem;
     box-sizing: border-box;
-    padding: 0 8px;
+    padding: 0 0.5rem;
     line-height: 1;
-    color: white;
+    color: var(--color-white);
     text-decoration: none;
     white-space: nowrap;
 }
@@ -55,7 +76,7 @@ nav a.active {
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
+    gap: 0.1875rem;
 }
 
 .grid a {
@@ -64,22 +85,22 @@ nav a.active {
 }
 
 .grid .title {
-    font-size: 20px;
+    font-size: 1.25rem;
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--color-white);
     opacity: 0;
     z-index: 2;
 }
 
 .grid .title-bubble {
     font-family: "Instrument";
-    border: 1px solid #fff;
-    padding: 4px 10px;
-    border-radius: 20px;
+    border: 1px solid var(--color-white);
+    padding: 0.25rem 0.625rem;
+    border-radius: 1.25rem;
 }
 
 .grid a:hover .title {
@@ -129,11 +150,11 @@ img {
 
 h1 {
     font-family: "Nighthawk";
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 span {
-    color: white;
+    color: var(--color-white);
 }
 
 
@@ -147,7 +168,7 @@ header {
 .singlePost__content__2col img[src$=".gif"] {
     object-fit: contain;
     background: #000;
-    padding: clamp(16px, 3vw, 48px);
+    padding: clamp(1rem, 3vw, 3rem);
     box-sizing: border-box;
 }
 
@@ -163,6 +184,9 @@ header {
     z-index: 2;
 }
 
+/* Note : les curseurs sont des SVG encodés dans l'URL, ils ne peuvent pas lire
+   les variables CSS. Si tu changes le blanc, change aussi stroke='white' ci-dessous
+   (stroke='%23fff' pour une autre couleur, # doit être écrit %23). */
 .titleNav--prev {
     left: 0;
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 40 40'><path d='M34 20H8M18 9L7 20l11 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") 16 16, w-resize;
@@ -178,7 +202,7 @@ header {
 .singlePost__content__3col {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(32px, 5vw, 80px) 8px;
+    gap: clamp(2rem, 5vw, 5rem) 0.5rem;
     align-items: start;
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -209,7 +233,7 @@ header {
 .singlePost__fullImage {
     width: 100vw;
     max-width: 100vw;
-    margin: 60px 0 0 calc(50% - 50vw);
+    margin: 3.75rem 0 0 calc(50% - 50vw);
     padding: 0;
     border: 0;
 }
@@ -234,9 +258,9 @@ body {
 
 .label-stage {
     position: relative;
-    width: min(90vw, 520px);
-    height: 620px;
-    margin: 60px auto;
+    width: min(90vw, 32.5rem);
+    height: 38.75rem;
+    margin: 3.75rem auto;
     overflow: hidden;
     touch-action: pan-y;
 }
@@ -284,17 +308,17 @@ body {
     margin: 0;
     padding: 0 var(--page-gutter);
     letter-spacing: -0.03em;
-    font-size: 35px;
+    font-size: 2.1875rem;
 
 }
 
 .singlePost__specs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 1.5rem;
     list-style: none;
-    margin: clamp(54px, 7.2vw, 108px) var(--page-gutter) 0;
-    padding: clamp(20px, 1.7vw, 26px) 0 0;
+    margin: clamp(3.375rem, 7.2vw, 6.75rem) var(--page-gutter) 0;
+    padding: clamp(1.25rem, 1.7vw, 1.625rem) 0 0;
     border-top: 1px solid var(--ink);
 }
 
@@ -305,7 +329,7 @@ body {
 
 .textBaton--bold {
     font-weight: bold;
-    margin-bottom: 2px;
+    margin-bottom: 0.125rem;
     font-family: "Lunchtype";
 }
 
@@ -318,10 +342,10 @@ body {
 .singlePost__top {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 8px;
+    column-gap: 0.5rem;
     row-gap: 0;
     align-items: stretch;
-    margin-top: clamp(54px, 7vw, 106px);
+    margin-top: clamp(3.375rem, 7vw, 6.625rem);
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
@@ -333,7 +357,7 @@ body {
     flex-direction: column;
     justify-content: flex-end;
     min-width: 0;
-    padding: 0 0 0 24px;
+    padding: 0 0 0 1.5rem;
 }
 
 .singlePost__top {
@@ -368,13 +392,13 @@ body {
 }
 
 .singlePost__content {
-    margin-top: clamp(64px, 8.5vw, 130px);
+    margin-top: clamp(4rem, 8.5vw, 8.125rem);
 }
 
 .singlePost__content__2col {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 5vw, 80px) 8px;
+    gap: clamp(2rem, 5vw, 5rem) 0.5rem;
     align-items: start;
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -396,11 +420,6 @@ body {
     object-fit: cover;
 }
 
-html,
-body {
-    overflow-x: clip;
-}
-
 @media (max-width: 480px) {
     .singlePost__content__2col {
         grid-template-columns: 1fr;
@@ -410,7 +429,7 @@ body {
 /* Contact */
 
 .text_contact {
-    font-size: 30px;
+    font-size: 1.875rem;
 }
 
 .contact-details a {
@@ -433,24 +452,24 @@ body {
 /* Mobile */
 @media (max-width: 600px) {
     body {
-        padding: 16px;
+        padding: 1rem;
     }
 
     nav ul {
-        gap: 12px;
-        font-size: 18px;
+        gap: 0.75rem;
+        font-size: 1.125rem;
     }
 
     nav a {
         width: auto;
-        padding: 0 4px;
+        padding: 0 0.25rem;
     }
 
 
 
     main>.grid {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     main>.grid .title {
@@ -459,9 +478,9 @@ body {
 
     main>.grid .title-bubble {
         box-sizing: border-box;
-        max-width: calc(100% - 32px);
+        max-width: calc(100% - 2rem);
         padding: 0.3em 0.75em;
-        font-size: clamp(14px, 5vw, 20px);
+        font-size: clamp(0.875rem, 5vw, 1.25rem);
         line-height: 1;
         white-space: nowrap;
         background: rgb(0 0 0 / 45%);
@@ -473,15 +492,15 @@ body {
     }
 
     .singlePost h1 {
-        padding-inline: 16px;
-        font-size: clamp(24px, 8vw, 35px);
+        padding-inline: 1rem;
+        font-size: clamp(1.5rem, 8vw, 2.1875rem);
     }
 
     .singlePost__specs {
         grid-template-columns: 1fr;
-        gap: 16px;
-        margin-right: 16px;
-        margin-left: 16px;
+        gap: 1rem;
+        margin-right: 1rem;
+        margin-left: 1rem;
     }
 
     .singlePost__specs>li:nth-child(2) {
@@ -496,14 +515,14 @@ body {
     }
 
     .singlePost__top {
-        row-gap: 24px;
-        margin-top: 48px;
+        row-gap: 1.5rem;
+        margin-top: 3rem;
     }
 
     .singlePost__top__content {
         height: auto;
         min-height: 0;
-        padding: 0 16px;
+        padding: 0 1rem;
     }
 
     .singlePost__top__content__text {
@@ -512,29 +531,29 @@ body {
     }
 
     .singlePost__content {
-        margin-top: 48px;
+        margin-top: 3rem;
     }
 
     .singlePost__content__2col,
     .singlePost__content__3col {
-        gap: 24px;
+        gap: 1.5rem;
     }
 
     .singlePost__fullImage {
-        margin-top: 32px;
+        margin-top: 2rem;
     }
 
     .label-stage {
         height: 110vw;
-        margin: 40px auto;
+        margin: 2.5rem auto;
     }
 
     .text_contact {
-        font-size: clamp(24px, 7vw, 30px);
+        font-size: clamp(1.5rem, 7vw, 1.875rem);
         line-height: 1.15;
     }
 
     .contact-details {
-        margin-top: 48px;
+        margin-top: 3rem;
     }
 }
