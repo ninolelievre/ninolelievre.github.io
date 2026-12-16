@@ -1,22 +1,15 @@
-/* ========== VARIABLES ========== */
 :root {
-    /* Change le blanc ici : il s'applique partout sur le site */
     --color-white: white;
-    /* Gris du texte courant */
     --color-muted: white;
 }
 
-/* ========== ECHELLE RESPONSIVE ==========
-   Tout est en rem. En dessous de 1920px : 1rem = 16px (rendu identique à avant).
-   Au-dessus de 1920px : 1rem grandit avec la largeur de l'écran,
-   donc tout s'agrandit proportionnellement (27" = tout est plus grand, pas de noir sur les côtés). */
 html {
     font-size: 100%;
 }
 
 @media (min-width: 1920px) {
     html {
-        font-size: 0.8333vw; /* = 16px à 1920px, ~21px à 2560px, 32px à 3840px */
+        font-size: 0.8333vw;
     }
 }
 
@@ -184,9 +177,6 @@ header {
     z-index: 2;
 }
 
-/* Note : les curseurs sont des SVG encodés dans l'URL, ils ne peuvent pas lire
-   les variables CSS. Si tu changes le blanc, change aussi stroke='white' ci-dessous
-   (stroke='%23fff' pour une autre couleur, # doit être écrit %23). */
 .titleNav--prev {
     left: 0;
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 40 40'><path d='M34 20H8M18 9L7 20l11 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") 16 16, w-resize;
