@@ -3,12 +3,14 @@
     src: url("fonts/lunchtype22-regular-webfont.woff2") format("woff2");
 }
 
+* {
+    font-family: "Lunchtype", sans-serif;
+}
 
 body {
     margin: 0;
     background: #fff;
-    color: #000;
-    font: 15px/1.4 "Lunchtype", sans-serif;
+    color: #000
 }
 
 main {
@@ -27,7 +29,8 @@ main {
     flex: 0 0 220px;
     display: flex;
     flex-direction: column;
-    gap: 32px
+    gap: 32px;
+    margin: 32px
 }
 
 .sec {
