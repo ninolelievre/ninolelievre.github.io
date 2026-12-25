@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 243.19 88.6">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: TTFirsNeueVariable, 'TT Firs Neue Variable';
+        font-size: 41.9px;
+        font-variation-settings: 'wght' 500, 'slnt' 0;
+      }
+
+      .cls-2 {
+        letter-spacing: 0em;
+      }
+
+      .cls-3 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.02em;
+      }
+    </style>
+  </defs>
+  <g id="Calque_4" data-name="Calque 4">
+    <text class="cls-1" transform="translate(0 35.61)"><tspan x="0" y="0">Musé</tspan><tspan class="cls-4" x="113.34" y="0">e </tspan><tspan x="147.66" y="0">d</tspan><tspan class="cls-4" x="173.64" y="0">e</tspan><tspan x="198.32" y="0"> </tspan><tspan x="0" y="40">Miné</tspan><tspan class="cls-4" x="102.32" y="40">r</tspan><tspan class="cls-2" x="118.03" y="40">a</tspan><tspan class="cls-3" x="144.01" y="40">l</tspan><tspan class="cls-2" x="156.37" y="40">ogi</tspan><tspan class="cls-4" x="218.51" y="40">e</tspan></text>
+  </g>
+</svg>

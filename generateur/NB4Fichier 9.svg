@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 561.66 265.19">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #b2b2b2;
+        font-family: TTFirsNeueVariable, 'TT Firs Neue Variable';
+        font-size: 41.9px;
+        font-variation-settings: 'wght' 500, 'slnt' 0;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #b2b2b2;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Calque_5" data-name="Calque 5">
+    <text class="cls-1" transform="translate(118.89 84.03)"><tspan x="0" y="0">M</tspan></text>
+    <text class="cls-1" transform="translate(118.89 183.36)"><tspan x="0" y="0">M</tspan></text>
+    <text class="cls-1" transform="translate(392.53 84.03)"><tspan x="0" y="0">M</tspan></text>
+    <text class="cls-1" transform="translate(392.53 183.22)"><tspan x="0" y="0">M</tspan></text>
+    <g>
+      <line class="cls-2" y1="153.86" x2="561.59" y2="153.86"/>
+      <line class="cls-2" x1=".07" y1="183.61" x2="561.66" y2="183.61"/>
+      <line class="cls-2" y1="83.88" x2="561.59" y2="83.88"/>
+      <line class="cls-2" y1="54.36" x2="561.59" y2="54.36"/>
+      <line class="cls-2" x1="156.08" y1="0" x2="156.08" y2="265.19"/>
+      <line class="cls-2" x1="122.42" x2="122.42" y2="265.19"/>
+      <line class="cls-2" x1="429.79" y1="0" x2="429.79" y2="265.19"/>
+      <line class="cls-2" x1="395.72" y1="0" x2="395.72" y2="265.19"/>
+    </g>
+  </g>
+</svg>
