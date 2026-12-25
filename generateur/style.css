@@ -20,8 +20,67 @@ main {
     align-items: center;
     gap: 32px;
     padding: 32px
-   
+}
 
+.layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.layer-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 28px;
+}
+
+.eye-toggle {
+    width: 27px;
+    height: 27px;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+}
+
+.eye-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eye-toggle .eye-slash {
+    display: block;
+}
+
+.eye-toggle.is-visible {
+    color: inherit;
+}
+
+.eye-toggle.is-visible .eye-slash {
+    display: none;
+}
+
+.eye-toggle:not(.is-visible) {
+    color: #a0a0a0;
+}
+
+.eye-toggle:hover {
+    background: rgba(127, 127, 127, .13);
+}
+
+.eye-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 

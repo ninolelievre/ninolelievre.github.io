@@ -6,22 +6,38 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Générateur de logo</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
     <main>
         <section id="panel" aria-label="Réglages">
-            <button id="theme" aria-label="Mode sombre" aria-pressed="false" title="Mode clair / sombre">
-            </button>
+            <button id="theme" aria-label="Mode sombre" aria-pressed="false" title="Mode clair / sombre"></button>
             <div class="sec">
                 <button class="primary" id="new">Nouvelle forme</button>
                 <input type="range" id="force" min="0" max="100" value="50" aria-label="Intensité de la déformation">
             </div>
-            <div class="sec">
-                <label><input type="checkbox" id="lNom" checked> Nom</label>
-                <label><input type="checkbox" id="lSym" checked> Symbole</label>
-                <label><input type="checkbox" id="lRep"> Repères</label>
+            <div class="sec layer-list" aria-label="Visibilité des calques">
+                <div class="layer-row"><button class="eye-toggle is-visible" type="button" data-layer="lNom"
+                        aria-label="Masquer Nom" aria-pressed="true" title="Masquer le calque"><svg viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path class="eye-shape" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle class="eye-pupil" cx="12" cy="12" r="3" />
+                            <path class="eye-slash" d="M3 3 21 21" />
+                        </svg></button><span>Nom</span><input type="checkbox" id="lNom" checked hidden></div>
+                <div class="layer-row"><button class="eye-toggle is-visible" type="button" data-layer="lSym"
+                        aria-label="Masquer Symbole" aria-pressed="true" title="Masquer le calque"><svg
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="eye-shape" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle class="eye-pupil" cx="12" cy="12" r="3" />
+                            <path class="eye-slash" d="M3 3 21 21" />
+                        </svg></button><span>Symbole</span><input type="checkbox" id="lSym" checked hidden></div>
+                <div class="layer-row"><button class="eye-toggle" type="button" data-layer="lRep"
+                        aria-label="Afficher Repères" aria-pressed="false" title="Afficher le calque"><svg
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="eye-shape" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle class="eye-pupil" cx="12" cy="12" r="3" />
+                            <path class="eye-slash" d="M3 3 21 21" />
+                        </svg></button><span>Repères</span><input type="checkbox" id="lRep" hidden></div>
             </div>
             <div class="sec">
                 <button id="svg">Télécharger SVG</button>
@@ -6775,6 +6791,19 @@
         const newSeed = () => Math.floor(Math.random() * 1e6);
         $('new').onclick = () => { seed = newSeed(); show() };
         for (const id of ['lNom', 'lSym', 'lRep']) $(id).onchange = show;
+        document.querySelectorAll('.eye-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const checkbox = $(button.dataset.layer);
+                checkbox.checked = !checkbox.checked;
+                const visible = checkbox.checked;
+                button.classList.toggle('is-visible', visible);
+                const layerName = button.parentElement.querySelector('span').textContent;
+                button.setAttribute('aria-pressed', String(visible));
+                button.setAttribute('aria-label', `${visible ? 'Masquer' : 'Afficher'} ${layerName}`);
+                button.title = `${visible ? 'Masquer' : 'Afficher'} le calque`;
+                show();
+            });
+        });
         $('theme').onclick = () => { dark = !dark; document.body.classList.toggle('dark', dark); $('theme').setAttribute('aria-pressed', dark); show() };
         $('force').oninput = () => { if (seed === null) seed = newSeed(); show() };
         addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|BUTTON/.test(e.target.tagName)) { e.preventDefault(); $('new').click() } });
