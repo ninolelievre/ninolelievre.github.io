@@ -3,14 +3,23 @@
     src: url("fonts/lunchtype22-regular-webfont.woff2") format("woff2");
 }
 
-* {
-    font-family: "Lunchtype", sans-serif;
+:root {
+    --fg: #000;
+    --bg: #fff;
 }
+
+body.dark {
+    --fg: #fff;
+    --bg: #000;
+    color-scheme: dark;
+}
+
 
 body {
     margin: 0;
-    background: #fff;
-    color: #000
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Lunchtype", sans-serif;
 }
 
 main {
@@ -19,12 +28,121 @@ main {
     display: flex;
     align-items: center;
     gap: 32px;
-    padding: 32px
+    padding: 32px;
+}
+
+#panel {
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 32px;
+}
+
+#view {
+    flex: 1;
+    min-width: 0;
+}
+
+#logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 128px);
+}
+
+.sec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    font: inherit;
+    padding: 10px 14px;
+    border: 1.5px solid var(--fg);
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+}
+
+button.primary,
+.switch button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
+#theme {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1000;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: linear-gradient(90deg, #fff 50%, #000 50%);
+}
+
+
+.switch {
+    display: flex;
+    padding: 3px;
+    border: 1.5px solid var(--fg);
+    border-radius: 99px;
+}
+
+.switch button {
+    flex: 1;
+    padding: 7px 10px;
+    border: 0;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--fg);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -8px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fg);
+}
+
+input[type="range"]::-moz-range-track {
+    height: 2px;
+    background: var(--fg);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fg);
 }
 
 .layer-list {
-    display: flex;
-    flex-direction: column;
     gap: 9px;
 }
 
@@ -36,16 +154,22 @@ main {
 }
 
 .eye-toggle {
+    display: grid;
+    place-items: center;
     width: 27px;
     height: 27px;
     padding: 3px;
     border: 0;
-    background: transparent;
-    color: #777;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
     border-radius: 5px;
+    background: transparent;
+}
+
+.eye-toggle:not(.is-visible) {
+    color: #a0a0a0;
+}
+
+.eye-toggle:hover {
+    background: rgba(127, 127, 127, .13);
 }
 
 .eye-toggle svg {
@@ -58,201 +182,27 @@ main {
     stroke-linejoin: round;
 }
 
-.eye-toggle .eye-slash {
-    display: block;
-}
-
-.eye-toggle.is-visible {
-    color: inherit;
-}
-
 .eye-toggle.is-visible .eye-slash {
     display: none;
 }
 
-.eye-toggle:not(.is-visible) {
-    color: #a0a0a0;
-}
-
-.eye-toggle:hover {
-    background: rgba(127, 127, 127, .13);
-}
-
-.eye-toggle:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
-
-
-#panel {
-    flex: 0 0 220px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    margin: 32px
-}
-
-.sec {
-    display: flex;
-    flex-direction: column;
-    gap: 10px
-}
-
-button {
-    font: inherit;
-    padding: 10px 14px;
-    border: 1.5px solid #000;
-    border-radius: 99px;
-    background: #fff;
-    color: #000;
-    cursor: pointer
-}
-
-button.primary {
-    background: #000;
-    color: #fff
-}
-
-label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    cursor: pointer
-}
-
-input[type=checkbox] {
-    accent-color: #000
-}
-
-input[type=range] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 20px;
-    margin: 0;
-    background: transparent;
-    cursor: pointer
-}
-
-input[type=range]::-webkit-slider-runnable-track {
-    height: 2px;
-    background: #000
-}
-
-input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
-    margin-top: -8px;
-    border: 0;
-    border-radius: 50%;
-    background: #000
-}
-
-input[type=range]::-moz-range-track {
-    height: 2px;
-    background: #000
-}
-
-input[type=range]::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border: 0;
-    border-radius: 50%;
-    background: #000
-}
-
-#view {
-    flex: 1;
-    min-width: 0
-}
-
-#logo {
-    display: block;
-    width: 100%;
-    height: auto
-}
-
 #msg {
     margin: 0;
-    font-size: 13px
+    font-size: 13px;
 }
 
 #msg:empty {
-    display: none
+    display: none;
 }
 
-#theme {
-    position: fixed;
-    top: 24px;
-    left: 24px;
-    z-index: 1000;
-
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-@media (max-width:760px) {
+@media (max-width: 760px) {
     main {
         flex-direction: column-reverse;
         justify-content: center;
-        align-items: stretch
+        align-items: stretch;
     }
 
     #panel {
-        flex: none
+        flex: none;
     }
-}
-
-#theme {
-    align-self: flex-start;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #fff 50%, #000 50%)
-}
-
-body.dark {
-    background: #000;
-    color: #fff;
-    color-scheme: dark
-}
-
-body.dark button {
-    background: #000;
-    color: #fff;
-    border-color: #fff
-}
-
-body.dark button.primary {
-    background: #fff;
-    color: #000
-}
-
-body.dark #theme {
-    background: linear-gradient(90deg, #fff 50%, #000 50%)
-}
-
-body.dark input[type=checkbox] {
-    accent-color: #fff
-}
-
-body.dark input[type=range]::-webkit-slider-runnable-track {
-    background: #fff
-}
-
-body.dark input[type=range]::-webkit-slider-thumb {
-    background: #fff
-}
-
-body.dark input[type=range]::-moz-range-track {
-    background: #fff
-}
-
-body.dark input[type=range]::-moz-range-thumb {
-    background: #fff
 }
